@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Operation Registry Schema V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["registry_version", "operations"],
+  "properties": {
+    "registry_version": { "const": 1 },
+    "operations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["operation", "operation_version", "payload_schema", "context_schema", "semantic_definition", "state_schema_version"],
+        "properties": {
+          "operation": { "type": "string" },
+          "operation_version": { "type": "integer", "minimum": 1 },
+          "payload_schema": { "type": "string" },
+          "context_schema": { "type": "string" },
+          "semantic_definition": { "type": "string" },
+          "state_schema_version": { "const": 1 }
+        }
+      }
+    }
+  }
+}

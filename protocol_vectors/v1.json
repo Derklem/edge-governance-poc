@@ -1,0 +1,70 @@
+{
+  "protocol": "EDGE_GOVERNANCE",
+  "protocol_version": 1,
+  "canonical_version": 1,
+  "generated_by": "canonical.py",
+  "vectors": [
+    {
+      "name": "empty_state",
+      "input_encoding": "json",
+      "input": {
+        "schema_version": 1,
+        "records": {}
+      },
+      "expected": {
+        "status": "ACCEPTED",
+        "canonical_utf8_hex": "7b227265636f726473223a7b7d2c22736368656d615f76657273696f6e223a317d",
+        "domain_hashes": {
+          "STATE": "088e4eac208679f21e135c2d99504095c1ff547ae69d95f09f14e3f1786447f0"
+        }
+      }
+    },
+    {
+      "name": "duplicate_key_rejected",
+      "input_encoding": "utf8_hex",
+      "input_hex": "7b2261223a312c2261223a327d",
+      "expected": {
+        "status": "REJECTED",
+        "error_code": "JSON_DUPLICATE_KEY"
+      }
+    },
+    {
+      "name": "non_string_key_rejected",
+      "input_encoding": "reference_constructor",
+      "constructor": "DICT_WITH_INTEGER_KEY",
+      "expected": {
+        "status": "REJECTED",
+        "error_code": "CANONICAL_OBJECT_KEY_NOT_STRING"
+      }
+    },
+    {
+      "name": "float_rejected",
+      "input_encoding": "json",
+      "input": {
+        "value": 1.2
+      },
+      "expected": {
+        "status": "REJECTED",
+        "error_code": "CANONICAL_FLOAT_FORBIDDEN"
+      }
+    },
+    {
+      "name": "invalid_utf8",
+      "input_encoding": "raw_hex",
+      "input_hex": "7b2261223a22ff227d",
+      "expected": {
+        "status": "REJECTED",
+        "error_code": "JSON_INVALID_UTF8"
+      }
+    },
+    {
+      "name": "integer_out_of_bounds",
+      "input_encoding": "reference_constructor",
+      "constructor": "INT_OVER_64_BIT",
+      "expected": {
+        "status": "REJECTED",
+        "error_code": "CANONICAL_INTEGER_OUT_OF_RANGE"
+      }
+    }
+  ]
+}

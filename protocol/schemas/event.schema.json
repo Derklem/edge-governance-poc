@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "commonEvent": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "event_id",
+        "sequence",
+        "event_type",
+        "previous_event_hash",
+        "parent_state_hash",
+        "result_state_hash",
+        "committed_at",
+        "event_hash",
+        "ledger_id"
+      ],
+      "properties": {
+        "schema_version": { "const": 1 },
+        "event_id": {
+          "type": "string",
+          "pattern": "^EVT_[0-9]{12}$"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "event_type": {
+          "type": "string"
+        },
+        "previous_event_hash": {
+          "type": ["string", "null"]
+        },
+        "parent_state_hash": {
+          "type": ["string", "null"]
+        },
+        "result_state_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "committed_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{6}Z$"
+        },
+        "event_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "ledger_id": {
+          "type": "string",
+          "pattern": "^LEDGER_[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        }
+      }
+    },
+    "genesisEvent": {
+      "type": "object",
+      "properties": {
+        "event_type": { "const": "GENESIS_CREATED" },
+        "sequence": { "const": 0 },
+        "previous_event_hash": { "type": "null" },
+        "parent_state_hash": { "type": "null" },
+        "protocol": { "const": "EDGE_GOVERNANCE" },
+        "protocol_version": { "const": 1 },
+        "state_schema_version": { "const": 1 },
+        "operation_registry_version": { "const": 1 },
+        "protocol_manifest_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "initial_state": { "type": "object" }
+      },
+      "required": [
+        "protocol",
+        "protocol_version",
+        "state_schema_version",
+        "operation_registry_version",
+        "protocol_manifest_hash",
+        "initial_state"
+      ]
+    },
+    "acceptedEvent": {
+      "type": "object",
+      "properties": {
+        "event_type": { "const": "PROPOSAL_ACCEPTED" },
+        "sequence": { "minimum": 1 },
+        "previous_event_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "parent_state_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "proposal_id": {
+          "type": "string",
+          "pattern": "^PROP_[0-9]{12}$"
+        },
+        "proposal_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "operation": { "type": "string" },
+        "operation_version": { "type": "integer" },
+        "normalized_payload": { "type": "object" }
+      },
+      "required": [
+        "proposal_id",
+        "proposal_hash",
+        "operation",
+        "operation_version",
+        "normalized_payload"
+      ]
+    },
+    "rejectedEvent": {
+      "type": "object",
+      "properties": {
+        "event_type": { "const": "PROPOSAL_REJECTED" },
+        "sequence": { "minimum": 1 },
+        "previous_event_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "parent_state_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "proposal_id": {
+          "type": "string",
+          "pattern": "^PROP_[0-9]{12}$"
+        },
+        "proposal_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "failed_checks": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "proposal_id",
+        "proposal_hash",
+        "failed_checks"
+      ]
+    }
+  },
+  "allOf": [
+    { "$ref": "#/$defs/commonEvent" }
+  ],
+  "oneOf": [
+    { "$ref": "#/$defs/genesisEvent" },
+    { "$ref": "#/$defs/acceptedEvent" },
+    { "$ref": "#/$defs/rejectedEvent" }
+  ],
+  "unevaluatedProperties": false
+}

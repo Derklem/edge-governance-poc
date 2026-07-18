@@ -1,0 +1,13 @@
+{
+  "registry_version": 1,
+  "operations": [
+    {
+      "operation": "ADD_RECORD",
+      "operation_version": 1,
+      "payload_schema": "schemas/operations/add_record.v1.schema.json",
+      "context_schema": "schemas/transition_context.v1.schema.json",
+      "semantic_definition": "ADD_RECORD_V1",
+      "state_schema_version": 1
+    }
+  ]
+}

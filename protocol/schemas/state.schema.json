@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "records"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "records": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["record_id", "content", "created_by_event"],
+        "properties": {
+          "record_id": {
+            "type": "string",
+            "pattern": "^REC_[0-9]{12}$"
+          },
+          "content": {
+            "type": "object"
+          },
+          "created_by_event": {
+            "type": "string",
+            "pattern": "^EVT_[0-9]{12}$"
+          }
+        }
+      }
+    }
+  }
+}

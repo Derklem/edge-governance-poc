@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Transition Context Schema V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_id"],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "pattern": "^EVT_[0-9]{12}$"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ADD_RECORD Payload Schema V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["record_id", "content"],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "pattern": "^REC_[0-9]{12}$"
+    },
+    "content": {
+      "type": "object"
+    }
+  }
+}

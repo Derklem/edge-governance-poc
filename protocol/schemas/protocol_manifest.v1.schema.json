@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Protocol Manifest Schema V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["manifest_version", "protocol", "protocol_version", "normative_artifacts", "reference_implementations", "conformance_vectors"],
+  "properties": {
+    "manifest_version": { "const": 1 },
+    "protocol": { "const": "EDGE_GOVERNANCE" },
+    "protocol_version": { "const": 1 },
+    "normative_artifacts": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/artifact" }
+    },
+    "reference_implementations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/artifact" }
+    },
+    "conformance_vectors": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/artifact" }
+    }
+  },
+  "$defs": {
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": { 
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-\\./]+$" 
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    }
+  }
+}
